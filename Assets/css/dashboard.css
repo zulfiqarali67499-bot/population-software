@@ -1,0 +1,289 @@
+/* =========================
+   GLOBAL RESET + VARIABLES
+========================= */
+:root{
+    --primary:#4f46e5;
+    --primary-dark:#4338ca;
+    --danger:#ef4444;
+    --success:#22c55e;
+
+    --bg:#f1f5f9;
+    --card:#ffffff;
+
+    --text:#1f2937;
+    --muted:#6b7280;
+
+    --border:#e5e7eb;
+
+    --shadow:0 10px 25px rgba(0,0,0,.05);
+    --radius:14px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+a{
+    text-decoration:none;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.dashboard-container{
+    width:100%;
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+.welcome-header{
+    margin-bottom:25px;
+}
+
+.welcome-header h2{
+    font-size:30px;
+    font-weight:700;
+    color:var(--text);
+}
+
+.welcome-header p{
+    margin-top:6px;
+    color:var(--muted);
+}
+
+/* =========================
+   FILTER BOX
+========================= */
+.filter-box{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+
+    background:var(--card);
+    padding:18px;
+    margin-bottom:25px;
+
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+}
+
+.filter-box input,
+.filter-box select{
+    flex:1;
+    min-width:180px;
+
+    padding:12px 14px;
+
+    border:1px solid var(--border);
+    border-radius:10px;
+
+    outline:none;
+    transition:.3s;
+}
+
+.filter-box input:focus,
+.filter-box select:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(79,70,229,.12);
+}
+
+/* BUTTON */
+.filter-box button{
+    padding:12px 18px;
+
+    background:var(--primary);
+    color:#fff;
+
+    border:none;
+    border-radius:10px;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.filter-box button:hover{
+    background:var(--primary-dark);
+}
+
+/* RESET */
+.reset-btn{
+    padding:12px 18px;
+
+    background:var(--danger);
+    color:white;
+
+    border-radius:10px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transition:.3s;
+}
+
+.reset-btn:hover{
+    opacity:.9;
+}
+
+/* =========================
+   TABLE WRAPPER
+========================= */
+.table-wrapper{
+    background:var(--card);
+
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+
+    overflow-x:auto;
+
+    box-shadow:var(--shadow);
+}
+
+/* =========================
+   TABLE
+========================= */
+table{
+    width:100%;
+    min-width:900px;
+
+    border-collapse:collapse;
+}
+
+/* TABLE HEADER */
+thead{
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+
+    color:white;
+}
+
+thead th{
+    padding:15px;
+    text-align:left;
+    font-size:14px;
+}
+
+/* BODY */
+tbody td{
+    padding:15px;
+    font-size:14px;
+
+    border-bottom:1px solid var(--border);
+}
+
+tbody tr{
+    transition:.3s;
+}
+
+tbody tr:nth-child(even){
+    background:#f8fafc;
+}
+
+tbody tr:hover{
+    background:#eef2ff;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.action-btns{
+    white-space:nowrap;
+}
+
+.edit,
+.delete{
+    display:inline-block;
+
+    padding:8px 14px;
+    margin-right:5px;
+
+    color:white;
+    font-size:13px;
+
+    border-radius:8px;
+
+    transition:.3s;
+}
+
+.edit{
+    background:var(--success);
+}
+
+.delete{
+    background:var(--danger);
+}
+
+.edit:hover,
+.delete:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================
+   NO DATA
+========================= */
+.no-data{
+    text-align:center;
+    padding:25px;
+
+    color:var(--danger);
+    font-weight:700;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:768px){
+
+    .dashboard-container{
+        padding:15px;
+    }
+
+    .welcome-header h2{
+        font-size:24px;
+    }
+
+    .filter-box{
+        flex-direction:column;
+    }
+
+    .filter-box input,
+    .filter-box select,
+    .filter-box button,
+    .reset-btn{
+        width:100%;
+    }
+
+    table{
+        min-width:700px;
+    }
+}
+
+@media(max-width:480px){
+
+    .welcome-header h2{
+        font-size:20px;
+    }
+
+    .welcome-header p{
+        font-size:14px;
+    }
+
+}
+

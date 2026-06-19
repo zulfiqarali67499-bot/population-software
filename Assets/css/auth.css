@@ -1,0 +1,284 @@
+/* ======================================================================
+   POPUTRACK DESIGN SYSTEM (PROFESSIONAL UI KIT)
+====================================================================== */
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+:root {
+    --bg-main: #0f172a;
+    --bg-surface: #1e293b;
+
+    --primary: #38bdf8;
+    --success: #34d399;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --pink: #f472b6;
+
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    --border: #334155;
+
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* =========================
+   LAYOUT WRAPPER
+========================= */
+.page-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+/* =========================
+   CARD SYSTEM (FORM / LOGIN)
+========================= */
+.card,
+.form-card,
+.login-box,
+.sign_form {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* =========================
+   FORM CARD (CREATE / EDIT)
+========================= */
+.form-card {
+    width: 100%;
+    max-width: 950px;
+    padding: 40px;
+}
+
+.form-header {
+    margin-bottom: 30px;
+}
+
+.form-header h2 {
+    font-size: 26px;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* =========================
+   GRID SYSTEM
+========================= */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   LABEL
+========================= */
+label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+/* =========================
+   INPUTS
+========================= */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #0b1220;
+    color: var(--text-main);
+    outline: none;
+    transition: 0.25s ease;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(56,189,248,0.15);
+}
+
+/* =========================
+   BUTTON SYSTEM
+========================= */
+button,
+input[type="submit"] {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), #0ea5e9);
+    color: #001018;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+.stat-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.unique-blue { color: var(--primary); }
+.unique-green { color: var(--success); }
+.unique-pink { color: var(--pink); }
+
+/* =========================
+   TABLE
+========================= */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-surface);
+}
+
+thead {
+    background: #1d4ed8;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 5%;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar ul {
+    display: flex;
+    gap: 25px;
+}
+
+/* =========================
+   LOGIN / SIGNUP CLEAN
+========================= */
+.login-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box,
+.sign_form {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+}
+
+/* =========================
+   ANIMATION SYSTEM
+========================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-card,
+.stat-card,
+.login-box {
+    animation: fadeUp 0.4s ease;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .form-card {
+        padding: 20px;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

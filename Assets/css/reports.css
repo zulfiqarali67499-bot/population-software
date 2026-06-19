@@ -1,0 +1,142 @@
+/* =========================
+   GLOBAL RESET (IMPROVED)
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #f4f6f9, #eef2f7);
+    color:#333;
+    min-height:100vh;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+.dashboard-container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+.welcome-header{
+    margin-bottom:30px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.welcome-header h2{
+    font-size:30px;
+    color:#1f2937;
+    margin-bottom:6px;
+    letter-spacing:0.5px;
+}
+
+.welcome-header p{
+    color:#6b7280;
+    font-size:14px;
+}
+
+/* =========================
+   STATS GRID (RESPONSIVE IMPROVED)
+========================= */
+.stats-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:20px;
+}
+
+/* =========================
+   CARD (MODERN UI)
+========================= */
+.stat-card{
+    background:#fff;
+    padding:22px;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    text-align:center;
+    transition: all 0.3s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+/* hover animation */
+.stat-card:hover{
+    transform: translateY(-6px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* glow effect */
+.stat-card::before{
+    content:"";
+    position:absolute;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle, rgba(59,130,246,0.08), transparent 60%);
+    transform: scale(0);
+    transition:0.4s;
+}
+
+.stat-card:hover::before{
+    transform: scale(1);
+}
+
+/* =========================
+   TEXT STYLES
+========================= */
+.stat-card h3{
+    font-size:14px;
+    color:#6b7280;
+    margin-bottom:10px;
+}
+
+.stat-card h1{
+    font-size:30px;
+    color:#111827;
+    font-weight:700;
+}
+
+/* =========================
+   COLORS (MODERNIZED)
+========================= */
+.stat-card:nth-child(1) h1{ color:#3b82f6; } /* blue */
+.stat-card:nth-child(2) h1{ color:#22c55e; } /* green */
+.stat-card:nth-child(3) h1{ color:#f43f5e; } /* red */
+.stat-card:nth-child(4) h1{ color:#a855f7; } /* purple */
+.stat-card:nth-child(5) h1{ color:#f59e0b; } /* amber */
+.stat-card:nth-child(6) h1{ color:#14b8a6; } /* teal */
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px){
+    .welcome-header h2{
+        font-size:24px;
+    }
+
+    .stat-card h1{
+        font-size:26px;
+    }
+}

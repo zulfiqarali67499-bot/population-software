@@ -1,0 +1,204 @@
+/* ======================================================================
+   GLOBAL VARIABLES (CLEAN + MODERN DARK THEME)
+====================================================================== */
+:root {
+    --bg-main: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-input: #0b1220;
+
+    --primary: #38bdf8;
+    --primary-dark: #0ea5e9;
+
+    --success: #34d399;
+    --danger: #ef4444;
+
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    --border: #334155;
+}
+
+/* ======================================================================
+   RESET
+====================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a, ul {
+    text-decoration: none;
+    list-style: none;
+}
+
+/* ======================================================================
+   BODY
+====================================================================== */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* ======================================================================
+   WRAPPER
+====================================================================== */
+.page-wrapper {
+    flex: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin: 70px auto 100px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* ======================================================================
+   FORM CARD (GLASS + MODERN SHADOW)
+====================================================================== */
+.form-card {
+    width: 100%;
+    max-width: 950px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.45);
+    transition: 0.3s;
+}
+
+.form-card:hover {
+    transform: translateY(-3px);
+}
+
+/* ======================================================================
+   HEADER
+====================================================================== */
+.form-header {
+    margin-bottom: 35px;
+}
+
+.form-card h2 {
+    font-size: 1.9rem;
+    margin-bottom: 6px;
+}
+
+.form-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ======================================================================
+   GRID
+====================================================================== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+/* ======================================================================
+   FORM GROUP
+====================================================================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ======================================================================
+   LABEL
+====================================================================== */
+label {
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+/* ======================================================================
+   INPUTS
+====================================================================== */
+input,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    color: var(--text-main);
+    outline: none;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+/* Focus Effect */
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(56,189,248,.15);
+    transform: translateY(-1px);
+}
+
+/* Placeholder */
+input::placeholder {
+    color: #64748b;
+}
+
+/* ======================================================================
+   BUTTON (PREMIUM GRADIENT)
+====================================================================== */
+button {
+    width: 100%;
+    margin-top: 35px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #001018;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 25px rgba(56,189,248,.25);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(56,189,248,.35);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+/* ======================================================================
+   MOBILE RESPONSIVE
+====================================================================== */
+@media (max-width: 768px) {
+
+    .page-wrapper {
+        margin-top: 50px;
+        padding: 0 15px;
+    }
+
+    .form-card {
+        padding: 25px;
+        border-radius: 14px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-card h2 {
+        font-size: 1.5rem;
+    }
+}
